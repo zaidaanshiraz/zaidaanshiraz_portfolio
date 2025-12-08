@@ -7,6 +7,7 @@ import Projects from '../components/Projects'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
 import FloatingContact from '../components/FloatingContact'
+import CertificatesSection from '../components/CertificatesSection'
 
 export default function Home() {
   useEffect(() => {
@@ -119,32 +120,7 @@ export default function Home() {
           </div>
         </section>
         <Projects />
-        <section id="certifications" className="section">
-          <div className="container">
-            <div className="section-header fade-in">
-              <h2 className="section-title">Certifications</h2>
-              <p className="section-subtitle">Professional certifications and achievements that validate my expertise</p>
-            </div>
-            <div className="certs-grid">
-              <div className="cert-card fade-in">
-                <div className="cert-icon"><i className="fas fa-robot" /></div>
-                <div className="cert-info"><h4>Google AI Essentials</h4><p>Google</p></div>
-              </div>
-              <div className="cert-card fade-in">
-                <div className="cert-icon"><i className="fas fa-cogs" /></div>
-                <div className="cert-info"><h4>DevOps 101</h4><p>PhysicsWallah</p></div>
-              </div>
-              <div className="cert-card fade-in">
-                <div className="cert-icon"><i className="fas fa-database" /></div>
-                <div className="cert-info"><h4>RDBMS PostgreSQL Training</h4><p>IIT Bombay</p></div>
-              </div>
-            </div>
-            <div id="more-certs" className="certs-grid">
-              {/* hidden extra certs (migrated from original) */}
-            </div>
-            <button id="toggle-certs" className="show-more-btn">Show All Certifications</button>
-          </div>
-        </section>
+        <CertificatesSection />
         <Contact />
       </main>
       <Footer />

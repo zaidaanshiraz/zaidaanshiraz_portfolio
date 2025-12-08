@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import SocialIcons from './SocialIcons'
 
 export default function Hero() {
   const typingRef = useRef(null)
@@ -55,15 +56,16 @@ export default function Hero() {
               <a href="#projects" className="btn btn-secondary">View My Work</a>
             </div>
             <div className="social-links">
-              <a href="https://www.linkedin.com/in/mohammed-zaidaan-shiraz-89a234268/" target="_blank" rel="noreferrer" className="social-link linkedin" data-icon="💼"></a>
-              <a href="https://github.com/zaidaanshiraz" target="_blank" rel="noreferrer" className="social-link github" data-icon="🐙"></a>
-              <a href="mailto:zaidaanshiraz8@gmail.com" className="social-link email" data-icon="✉️"></a>
+              {/* Reusable social icons component (uses react-icons) */}
+              {/* Update YOUR_USERNAME_HERE and YOUR_EMAIL_HERE in components/SocialIcons.jsx */}
+              {/* renders LinkedIn, GitHub, and Email with accessible labels */}
+              <SocialIcons />
             </div>
           </div>
           <div className="hero-image slide-in-right">
             <div className="hero-image-container">
               <div className="hero-image-bg" />
-              <img src="https://media.licdn.com/dms/image/v2/D5603AQFzweUqO81osA/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1731257284862?e=1758758400&v=beta&t=xcCkPR2GpFptls2D8JhII5DZvXDgI04xXD7dPZqEntk" alt="Mohammed Zaidaan Shiraz" loading="lazy" />
+              <img src="/1731257284862.jpg" alt="Mohammed Zaidaan Shiraz" loading="lazy" />
             </div>
           </div>
         </div>

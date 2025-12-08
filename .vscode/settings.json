@@ -1,0 +1,9 @@
+{
+  // Disable unknown at-rule linting so Tailwind directives like @tailwind/@layer are not flagged
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+
+  // Optional: prefer the Tailwind CSS language features if installed
+  "tailwindCSS.emmetCompletions": true
+}

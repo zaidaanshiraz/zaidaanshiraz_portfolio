@@ -1,3 +1,5 @@
+import SocialIcons from './SocialIcons'
+
 export default function Contact(){
   return (
     <section id="contact" className="section">
@@ -23,8 +25,11 @@ export default function Contact(){
             </div>
           </div>
           <div className="hero-cta">
-            <a href="mailto:zaidaanshiraz8@gmail.com" className="btn btn-primary">Send Message</a>
-            <a href="https://www.linkedin.com/in/mohammed-zaidaan-shiraz-89a234268/" target="_blank" rel="noreferrer" className="btn btn-secondary">Connect on LinkedIn</a>
+            <a href="mailto:YOUR_EMAIL_HERE" className="btn btn-primary">Send Message</a>
+            <a href="https://www.linkedin.com/in/YOUR_USERNAME_HERE" target="_blank" rel="noreferrer" className="btn btn-secondary">Connect on LinkedIn</a>
+          </div>
+          <div className="mt-6 flex justify-center">
+            <SocialIcons />
           </div>
         </div>
       </div>
