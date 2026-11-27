@@ -1245,6 +1245,28 @@ h1, h2, h3 {
   color: #ffffff;
 }
 
+.proj-btn-live {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.14);
+}
+
+.proj-btn-live:hover {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  flex-shrink: 0;
+}
+
 /* ==================== CATEGORIZED PROJECT CATALOG ==================== */
 .catalog-divider {
   height: 1px;
@@ -1444,6 +1466,59 @@ h1, h2, h3 {
   font-size: 0.87rem;
   margin-bottom: 1rem;
   line-height: 1.6;
+}
+
+.project-media-link {
+  display: block;
+}
+
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.project-title-link:hover {
+  color: #22d3ee;
+}
+
+.project-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.catalog-repo-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.catalog-repo-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.catalog-repo-arrow {
+  color: #64748b;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.catalog-repo-link:hover {
+  color: #22d3ee;
+}
+
+.catalog-repo-link:hover .catalog-repo-arrow {
+  color: #22d3ee;
+  transform: translate(2px, -2px);
 }
 
 .project-tags {

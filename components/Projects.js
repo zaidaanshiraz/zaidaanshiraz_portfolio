@@ -1,23 +1,20 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ExternalLink, Github, Star } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ExternalLink, Github, Star } from 'lucide-react'
 import { EASE_OUT_EXPO, Reveal, SpotlightCard } from './motion/MotionPrimitives'
 
-/**
- * Update liveDemo URLs here once your Azure Container Apps / Vercel deployments are live!
- */
 const PROJECT_LINKS = {
   retailiq: {
-    github: 'https://github.com/zaidaanshiraz/retailiq-data-warehouse-rag',
-    liveDemo: 'https://github.com/zaidaanshiraz/retailiq-data-warehouse-rag#cloud-deployment-microsoft-azure-container-apps--neon--ghcr',
+    github: 'https://github.com/zaidaanshiraz/RetailIQ-Retail-Data-Warehouse-and-Hybrid-RAG-Assistant',
+    liveDemo: 'https://retailiq-web.calmbeach-d7d4bd69.centralindia.azurecontainerapps.io',
   },
   pulseroute: {
-    github: 'https://github.com/zaidaanshiraz/pulseroute-last-mile-analytics',
-    liveDemo: 'https://github.com/zaidaanshiraz/pulseroute-last-mile-analytics#-enterprise-setup--docker-quickstart',
+    github: 'https://github.com/zaidaanshiraz/PulseRoute-Last-Mile-SLA-Forensics-AI-Operations-Copilot',
+    liveDemo: 'https://pulseroute-api.calmbeach-d7d4bd69.centralindia.azurecontainerapps.io',
   },
   cartledger: {
-    github: 'https://github.com/zaidaanshiraz/cartledger-ecommerce-sql',
-    liveDemo: 'https://github.com/zaidaanshiraz/cartledger-ecommerce-sql#cloud-deployment-microsoft-azure-container-apps--docker--ghcr',
+    github: 'https://github.com/zaidaanshiraz/CartLedger-E-Commerce-Pricing-Guardrail-Simulator-Revenue-Leakage-Intelligence',
+    liveDemo: 'https://cartledger-api.calmbeach-d7d4bd69.centralindia.azurecontainerapps.io',
   },
   deallock: {
     github: 'https://github.com/zaidaanshiraz/deallock',
@@ -47,7 +44,7 @@ const flagshipProjects = [
     tags: ['PostgreSQL 16', 'pgvector', 'Hybrid RAG', 'Next.js 16', 'TypeScript', 'Python ETL', 'Docker', 'Azure'],
     githubUrl: PROJECT_LINKS.retailiq.github,
     liveUrl: PROJECT_LINKS.retailiq.liveDemo,
-    liveLabel: 'Architecture & Deploy',
+    liveLabel: 'Live on Azure',
     featuredTopThree: true,
   },
   {
@@ -68,10 +65,10 @@ const flagshipProjects = [
       { value: '~180 bps', label: 'Simulated Lift' },
       { value: '71/71', label: 'CI Tests Pass' },
     ],
-    tags: ['Python', 'FastAPI', 'SQL Star Schema', 'Pandas', 'Scikit-Learn', 'Power BI DAX', 'Docker', 'GitHub Actions'],
+    tags: ['Python', 'FastAPI', 'SQL Star Schema', 'Pandas', 'Scikit-Learn', 'Power BI DAX', 'Docker', 'Azure'],
     githubUrl: PROJECT_LINKS.pulseroute.github,
     liveUrl: PROJECT_LINKS.pulseroute.liveDemo,
-    liveLabel: 'Docker & CI Guide',
+    liveLabel: 'Live on Azure',
     featuredTopThree: true,
   },
   {
@@ -92,10 +89,10 @@ const flagshipProjects = [
       { value: '+₹848.5K', label: 'Profit Lift' },
       { value: '23/23', label: 'Tests Pass' },
     ],
-    tags: ['SQL (SQLite)', 'CTEs & Windows', 'FastAPI', 'Plotly.js', 'Power BI', 'Pytest', 'Docker'],
+    tags: ['SQL (SQLite)', 'CTEs & Windows', 'FastAPI', 'Plotly.js', 'Power BI', 'Pytest', 'Docker', 'Azure'],
     githubUrl: PROJECT_LINKS.cartledger.github,
     liveUrl: PROJECT_LINKS.cartledger.liveDemo,
-    liveLabel: 'Case Files & Deploy',
+    liveLabel: 'Live on Azure',
     featuredTopThree: true,
   },
   {
@@ -130,6 +127,7 @@ const catalogProjects = [
     category: 'Deep Learning',
     categories: ['Deep Learning'],
     image: '/projects/animal-classification.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/Multi_Class_Animal_Classification',
     description:
       'A deep learning model that classifies 90 different animal species from images using TensorFlow and the MobileNetV2 architecture with transfer learning.',
     tags: ['Python', 'TensorFlow', 'Keras', 'Deep Learning'],
@@ -140,6 +138,7 @@ const catalogProjects = [
     category: 'Data Analysis',
     categories: ['Data Analysis'],
     image: '/projects/supermarket-sales-eda.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/EDA-With-Python',
     description:
       'Comprehensive Exploratory Data Analysis (EDA) on a supermarket sales dataset, uncovering insights and trends using Python, Pandas, and Seaborn.',
     tags: ['Python', 'Pandas', 'Seaborn', 'Data Analysis'],
@@ -150,6 +149,7 @@ const catalogProjects = [
     category: 'Full Stack',
     categories: ['Full Stack'],
     image: '/projects/moneta-finance.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/Personal_Finance_Manager',
     description:
       'A full-stack web application designed as a personal finance assistant to help users track income, expenses, and manage budgets effectively.',
     tags: ['React', 'Node.js', 'MongoDB', 'Full Stack'],
@@ -160,6 +160,7 @@ const catalogProjects = [
     category: 'Full Stack',
     categories: ['Full Stack'],
     image: '/projects/mern-social-media.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/Socialify_MERN',
     description:
       'A full-stack social media app with features like post creation, friend management, and dark mode. Built with modern React patterns and Node.js backend.',
     tags: ['React', 'Node.js', 'Express', 'MongoDB'],
@@ -170,6 +171,7 @@ const catalogProjects = [
     category: 'AI & Generative',
     categories: ['AI & Generative'],
     image: '/projects/stable-diffusion-comfyui.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/Image_Generation_using_Stable_diffusion_and_ComfyUI',
     description:
       'Optimizing AI workflows using ComfyUI and ControlNets for high-quality generative visuals. Advanced prompt engineering and model fine-tuning.',
     tags: ['Stable Diffusion', 'ComfyUI', 'Python', 'AI'],
@@ -180,6 +182,7 @@ const catalogProjects = [
     category: 'Data Analysis',
     categories: ['Data Analysis'],
     image: '/projects/population-analysis.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/SCT_DS_1',
     description:
       'Data analysis project exploring population statistics across countries with visualizations including growth trends, distributions, and world population shares.',
     tags: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
@@ -190,6 +193,7 @@ const catalogProjects = [
     category: 'Data Analysis',
     categories: ['Data Analysis'],
     image: '/projects/titanic-eda.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/SCT_DS_2',
     description:
       'Comprehensive data cleaning and exploratory data analysis on the famous Titanic dataset, revealing survival patterns and passenger demographics.',
     tags: ['Python', 'Pandas', 'Matplotlib', 'Data Analysis'],
@@ -200,6 +204,7 @@ const catalogProjects = [
     category: 'Machine Learning',
     categories: ['Machine Learning'],
     image: '/projects/iris-classifier.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/my-streamlit-app',
     description:
       'Interactive Streamlit web application for classifying Iris flower species using Logistic Regression with real-time predictions and user-friendly interface.',
     tags: ['Python', 'Streamlit', 'Scikit-learn', 'Machine Learning'],
@@ -210,6 +215,7 @@ const catalogProjects = [
     category: 'Data Analysis',
     categories: ['Data Analysis'],
     image: '/projects/us-traffic-accidents.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/SCT_DS_4',
     description:
       'Comprehensive analysis of US traffic accidents identifying patterns related to road conditions, weather, time of day, and geospatial hotspots.',
     tags: ['Python', 'Pandas', 'Geopandas', 'Data Visualization'],
@@ -220,6 +226,7 @@ const catalogProjects = [
     category: 'Full Stack',
     categories: ['Full Stack'],
     image: '/projects/todo-flask-mongodb.jpg',
+    githubUrl: 'https://github.com/zaidaanshiraz/TO_DO_LIST_APP',
     description:
       'Developed a comprehensive task management application with full CRUD operations using Flask framework and MongoDB for data persistence.',
     tags: ['Python', 'Flask', 'MongoDB', 'HTML/CSS'],
@@ -230,6 +237,7 @@ const catalogProjects = [
     category: 'NLP & Automation',
     categories: ['NLP & Automation'],
     image: '/cold-email-generator.png',
+    githubUrl: 'https://github.com/zaidaanshiraz/cold_email_generator',
     description:
       'Jupyter Notebook project for generating personalized cold email templates using NLP techniques. Analyzes recipient data and creates targeted outreach messages automatically.',
     tags: ['Jupyter Notebook', 'NLP', 'Python', 'Automation'],
@@ -240,6 +248,7 @@ const catalogProjects = [
     category: 'NLP & Automation',
     categories: ['NLP & Automation', 'Machine Learning'],
     image: '/Fake_job_Detector.png',
+    githubUrl: 'https://github.com/zaidaanshiraz/Fake_job_detection',
     description:
       'Machine learning model to detect fraudulent job postings using NLP and classification algorithms. Analyzes job descriptions and metadata to identify suspicious listings.',
     tags: ['Python', 'Machine Learning', 'NLP', 'Scikit-learn'],
@@ -250,6 +259,7 @@ const catalogProjects = [
     category: 'NLP & Automation',
     categories: ['NLP & Automation', 'Machine Learning'],
     image: '/Smart_IT_Help_Desk_Classifier.png',
+    githubUrl: 'https://github.com/zaidaanshiraz/Smart_IT_help_desk_classifier',
     description:
       'Jupyter Notebook-based intelligent system for classifying IT support tickets. Uses machine learning to automatically categorize and route help desk requests to appropriate teams.',
     tags: ['Jupyter Notebook', 'Machine Learning', 'Text Classification', 'NLP'],
@@ -260,6 +270,7 @@ const catalogProjects = [
     category: 'Security',
     categories: ['Security'],
     image: '/Guardian_mail.png',
+    githubUrl: 'https://github.com/zaidaanshiraz/Guardian-Mail',
     description:
       'TypeScript email security application with advanced threat detection. Provides real-time email validation and security analysis for enterprise use.',
     tags: ['TypeScript', 'Email Security', 'Cybersecurity', 'REST API'],
@@ -270,6 +281,7 @@ const catalogProjects = [
     category: 'Deep Learning',
     categories: ['Deep Learning', 'NLP & Automation'],
     image: '/Fake_news_Detector.png',
+    githubUrl: 'https://github.com/zaidaanshiraz/Fake_News_Detector',
     description:
       'Advanced NLP system for detecting and classifying misinformation in news articles. Uses deep learning and ensemble methods for high accuracy. Built as interactive Jupyter notebook.',
     tags: ['Jupyter Notebook', 'Deep Learning', 'NLP', 'TensorFlow'],
@@ -280,6 +292,7 @@ const catalogProjects = [
     category: 'Machine Learning',
     categories: ['Machine Learning'],
     image: '/Heart_disease_detection.png',
+    githubUrl: 'https://github.com/zaidaanshiraz/Heart_Disease_Prediction',
     description:
       'Healthcare analytics project predicting cardiovascular disease risk using patient medical data. Implements multiple ML algorithms for classification and risk assessment.',
     tags: ['Python', 'Pandas', 'Scikit-learn', 'Healthcare AI'],
@@ -290,6 +303,7 @@ const catalogProjects = [
     category: 'Full Stack',
     categories: ['Full Stack'],
     image: '/SnapSpace Image gallery.png',
+    githubUrl: 'https://github.com/zaidaanshiraz/Snap-S-P-A-C-E',
     description:
       'Full-stack image gallery web application with secure authentication and cloud storage. Features photo upload, management, and sharing with responsive design built with Flask.',
     tags: ['Flask', 'PostgreSQL', 'Python', 'Full Stack'],
@@ -453,10 +467,11 @@ export default function Projects() {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="proj-btn proj-btn-secondary"
+                          className="proj-btn proj-btn-live"
                         >
+                          <span className="live-dot" aria-hidden="true" />
+                          <span>{project.liveLabel || 'Live on Azure'}</span>
                           <ExternalLink size={13} />
-                          <span>{project.liveLabel || 'Live Demo'}</span>
                         </motion.a>
                       ) : null}
                     </div>
@@ -529,7 +544,13 @@ export default function Projects() {
                 }}
               >
                 <SpotlightCard className="project-card">
-                  <div className="project-media-wrap">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-media-wrap project-media-link"
+                    aria-label={`View ${project.title} on GitHub`}
+                  >
                     <img
                       src={project.image}
                       alt={project.title}
@@ -537,19 +558,44 @@ export default function Projects() {
                       loading="lazy"
                     />
                     <span className="project-category-badge">{project.category}</span>
-                  </div>
+                  </a>
 
                   <div className="project-content">
                     <div>
-                      <h4 className="project-title">{project.title}</h4>
+                      <h4 className="project-title">
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-title-link"
+                        >
+                          {project.title}
+                        </a>
+                      </h4>
                       <p className="project-description">{project.description}</p>
                     </div>
-                    <div className="project-tags">
-                      {project.tags.map((tag) => (
-                        <span key={`${project.id}-${tag}`} className="project-tag">
-                          {tag}
+
+                    <div className="project-card-bottom">
+                      <div className="project-tags">
+                        {project.tags.map((tag) => (
+                          <span key={`${project.id}-${tag}`} className="project-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="catalog-repo-link"
+                      >
+                        <span className="catalog-repo-left">
+                          <Github size={14} />
+                          <span>View on GitHub</span>
                         </span>
-                      ))}
+                        <ArrowUpRight size={14} className="catalog-repo-arrow" />
+                      </a>
                     </div>
                   </div>
                 </SpotlightCard>

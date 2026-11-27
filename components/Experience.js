@@ -41,6 +41,10 @@ const experienceItems = [
       'Applied structured JSON, zero-shot, and few-shot prompting; explored Notion AI inbox automation; completed multi-language OOP assignments in Python, Java, and C# via CodeXpert.',
     ],
     tech: ['n8n', 'Groq API (Llama 3)', 'Python', 'Pandas', 'Chart.js', 'Google Sheets API', 'REST / Webhooks', 'Java / C#'],
+    link: {
+      label: 'AI Automotive Capstone Repo',
+      url: 'https://github.com/zaidaanshiraz/-AI-Automotive-Recommendation-and-Lead-Automation-System',
+    },
   },
   {
     period: 'Aug 2025 – Oct 2025',
