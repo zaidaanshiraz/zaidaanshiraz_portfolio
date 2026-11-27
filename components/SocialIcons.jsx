@@ -2,13 +2,9 @@ import React from 'react'
 import { FaLinkedin, FaGithub } from 'react-icons/fa'
 import { HiOutlineMail } from 'react-icons/hi'
 
-// Reusable social icons component
-// Props:
-// - size: icon size in px (default 32)
-// - className: additional wrapper classes
-export default function SocialIcons({ size = 32, className = '' }) {
-  const linkBase = 'transition transform duration-200 ease-in-out inline-flex items-center justify-center rounded-full border';
-  const btnClasses = `${linkBase} w-12 h-12 bg-gray-800 border-gray-700 text-white hover:scale-110 hover:bg-blue-600`;
+export default function SocialIcons({ size = 22, className = '' }) {
+  const btnClasses =
+    'transition-all duration-200 inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-700/80 bg-slate-900/80 text-slate-200 hover:scale-105 hover:border-cyan-400/70 hover:bg-cyan-500/15 hover:text-white shadow-lg shadow-black/30'
 
   return (
     <div className={`flex items-center gap-3 ${className}`}>
@@ -18,9 +14,9 @@ export default function SocialIcons({ size = 32, className = '' }) {
         target="_blank"
         rel="noopener noreferrer"
         className={btnClasses}
-        style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.35)' }}
+        title="LinkedIn — zaidaanshiraz"
       >
-        <FaLinkedin size={size} color="#ffffff" />
+        <FaLinkedin size={size} />
       </a>
 
       <a
@@ -29,18 +25,18 @@ export default function SocialIcons({ size = 32, className = '' }) {
         target="_blank"
         rel="noopener noreferrer"
         className={btnClasses}
-        style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.35)' }}
+        title="GitHub — zaidaanshiraz"
       >
-        <FaGithub size={size} color="#ffffff" />
+        <FaGithub size={size} />
       </a>
 
       <a
         aria-label="Send Email"
-        href="mailto:YOUR_EMAIL_HERE"
+        href="mailto:zaidaanshiraz8@gmail.com"
         className={btnClasses}
-        style={{ boxShadow: '0 4px 12px rgba(0,0,0,0.35)' }}
+        title="Email — zaidaanshiraz8@gmail.com"
       >
-        <HiOutlineMail size={size} color="#ffffff" />
+        <HiOutlineMail size={size} />
       </a>
     </div>
   )

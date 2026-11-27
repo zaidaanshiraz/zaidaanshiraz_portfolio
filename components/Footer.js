@@ -1,13 +1,13 @@
 import SocialIcons from './SocialIcons'
 
-export default function Footer(){
+export default function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
-        <p>© 2025 Mohammed Zaidaan Shiraz. All rights reserved. Built with passion and code.</p>
-        <div className="mt-4">
-          <SocialIcons />
-        </div>
+      <div className="container flex flex-col items-center gap-3">
+        <p className="text-sm text-slate-400">
+          © 2026 Mohammed Zaidaan Shiraz · Data Engineering, Applied AI &amp; Full-Stack Development
+        </p>
+        <SocialIcons size={18} />
       </div>
     </footer>
   )

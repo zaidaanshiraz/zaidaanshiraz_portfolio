@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="pbi1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCE100"/>
+      <stop offset="100%" stop-color="#F2C811"/>
+    </linearGradient>
+    <linearGradient id="pbi2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5D316"/>
+      <stop offset="100%" stop-color="#E6AD10"/>
+    </linearGradient>
+    <linearGradient id="pbi3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6AD10"/>
+      <stop offset="100%" stop-color="#C87E04"/>
+    </linearGradient>
+  </defs>
+  <rect x="26" y="6" width="12" height="36" rx="2.5" fill="url(#pbi3)"/>
+  <rect x="18" y="15" width="12" height="27" rx="2.5" fill="url(#pbi2)"/>
+  <rect x="10" y="24" width="12" height="18" rx="2.5" fill="url(#pbi1)"/>
+</svg>

@@ -1,92 +1,108 @@
-import { useState } from 'react';
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { EASE_OUT_EXPO, Reveal, SpotlightCard } from './motion/MotionPrimitives'
 
 const skillsData = {
-  'Programming Languages': [
-    { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', level: 'Intermediate' },
-    { name: 'Java', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', level: 'Basic' },
-    { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', level: 'Intermediate' }
+  'Data & SQL Engineering': [
+    { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', level: 'Star Schema & pgvector' },
+    { name: 'SQLite / ANSI SQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg', level: 'CTEs & Window Functions' },
+    { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', level: 'Core Language' },
+    { name: 'Pandas', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg', level: 'ETL & Data Validation' },
+    { name: 'NumPy', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg', level: 'Numerical Computing' },
+    { name: 'Excel Analytics', icon: '/icons/excel.svg', level: 'SUMPRODUCT & KPIs' },
   ],
-  'Database': [
-    { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg', level: 'Intermediate' },
-    { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', level: 'Basic' }
+  'AI, RAG & Automation': [
+    { name: 'Hybrid RAG (pgvector)', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', level: 'HNSW + Text-to-SQL' },
+    { name: 'Gemini / Groq / Ollama', icon: '/icons/gemini.svg', level: '4-Tier AI Failover' },
+    { name: 'n8n Automation', icon: '/icons/n8n.svg', level: 'Webhooks & AI Workflows' },
+    { name: 'Scikit-Learn / XGBoost', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg', level: 'SHAP & Isolation Forest' },
+    { name: 'TensorFlow', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg', level: 'Deep Learning / CV' },
   ],
-  'Data Science': [
-    { name: 'Power BI', icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/New_Power_BI_Logo.svg/1200px-New_Power_BI_Logo.svg.png', level: 'Intermediate' },
-    { name: 'Tableau', icon: 'https://logos-world.net/wp-content/uploads/2021/10/Tableau-Symbol.png', level: 'Basic' },
-    { name: 'Generative AI', icon: 'https://striking-kindness-e0d93214bb.media.strapiapp.com/Stable_Diffusion_logo_2b68efd6c7.png', level: 'Basic' },
-    { name: 'NumPy', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg', level: 'Intermediate' },
-    { name: 'Pandas', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg', level: 'Intermediate' }
+  'Backend & Full-Stack': [
+    { name: 'FastAPI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg', level: 'Async REST APIs' },
+    { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', level: 'App & Pages Router' },
+    { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', level: 'Interactive Dashboards' },
+    { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', level: 'Type-Safe Full-Stack' },
+    { name: 'Tailwind CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg', level: 'Responsive UI Systems' },
+    { name: 'Prisma ORM', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg', level: 'Schema & Queries' },
   ],
-  'Full Stack Development': [
-    { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', level: 'Basic' },
-    { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', level: 'Basic' },
-    { name: 'Next.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg', level: 'Basic' },
-    { name: 'Flask', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg', level: 'Basic' },
-    { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', level: 'Intermediate' },
-    { name: 'CSS', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', level: 'Intermediate' }
+  'BI, Cloud & DevOps': [
+    { name: 'Power BI (DAX)', icon: '/icons/powerbi.svg', level: 'Star Schema & Measures' },
+    { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', level: 'Multi-Stage & Compose' },
+    { name: 'Microsoft Azure', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg', level: 'Container Apps' },
+    { name: 'GitHub Actions', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg', level: 'CI/CD & GHCR' },
+    { name: 'Pytest', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytest/pytest-original.svg', level: '102+ Automated Tests' },
+    { name: 'Git & GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', level: 'PRs & Collaboration' },
   ],
-  'Cloud Computing & DevOps': [
-    { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', level: 'Intermediate' },
-    { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', level: 'Intermediate' },
-    { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg', level: 'Basic' }
-  ],
-  'Other': [
-    { name: 'Hardware & Troubleshooting', icon: 'https://wallpapers.com/images/hd/high-end-gaming-p-c-internal-components-0cx8lrn33eii92cn.png', level: 'Intermediate' },
-    { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg', level: 'Basic' }
-  ]
-};
+}
 
 export default function Skills() {
-  const [selectedCategory, setSelectedCategory] = useState('Programming Languages');
-  const categories = Object.keys(skillsData);
+  const categories = Object.keys(skillsData)
+  const [selectedCategory, setSelectedCategory] = useState(categories[0])
 
   return (
     <section id="skills" className="section">
       <div className="container">
-        <div className="section-header fade-in">
+        <Reveal className="section-header">
+          <span className="section-eyebrow">Core Capabilities</span>
           <h2 className="section-title">Tech Stack</h2>
-          <p className="section-subtitle">The tools and technologies I use to bring ideas to life</p>
+          <p className="section-subtitle">
+            Production data engineering, operational BI, applied AI, and cloud tooling used across my internships and flagship systems
+          </p>
+        </Reveal>
+
+        <div className="tab-rail" role="tablist" aria-label="Skill categories">
+          {categories.map((category) => {
+            const active = selectedCategory === category
+            return (
+              <button
+                key={category}
+                role="tab"
+                aria-selected={active}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={`tab-pill ${active ? 'is-active' : ''}`}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="skillTabIndicator"
+                    className="tab-pill-bg"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                ) : null}
+                <span className="tab-pill-label">{category}</span>
+              </button>
+            )
+          })}
         </div>
 
-        {/* Category Filter Buttons */}
-        <div className="fade-in" style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '0.75rem',
-          marginBottom: '3rem',
-          justifyContent: 'center'
-        }}>
-          {categories.map(category => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              style={{
-                padding: '0.6rem 1.2rem',
-                borderRadius: '8px',
-                border: selectedCategory === category ? '1px solid var(--accent-primary)' : '1px solid var(--border-color)',
-                background: selectedCategory === category ? 'linear-gradient(to right, rgba(0, 212, 255, 0.3), rgba(168, 85, 247, 0.3))' : 'rgba(255, 255, 255, 0.05)',
-                color: selectedCategory === category ? 'var(--text-primary)' : 'var(--text-secondary)',
-                cursor: 'pointer',
-                fontSize: '0.9rem',
-                fontWeight: '500',
-                transition: 'all 0.3s ease',
-                boxShadow: selectedCategory === category ? '0 0 20px -5px rgba(0, 212, 255, 0.3)' : 'none'
-              }}
-            >
-              {category}
-            </button>
-          ))}
-        </div>
-
-        <div className="skills-grid">
-          {skillsData[selectedCategory].map((skill, index) => (
-            <div key={`${selectedCategory}-${skill.name}`} className="skill-card">
-              <div className="skill-icon"><img src={skill.icon} alt={skill.name} loading="lazy"/></div>
-              <div className="skill-name">{skill.name}</div>
-              <div className="skill-level">{skill.level}</div>
-            </div>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={selectedCategory}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+            className="skills-grid"
+          >
+            {skillsData[selectedCategory].map((skill, idx) => (
+              <motion.div
+                key={skill.name}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.045, duration: 0.35, ease: EASE_OUT_EXPO }}
+              >
+                <SpotlightCard className="skill-card">
+                  <div className="skill-icon">
+                    <img src={skill.icon} alt={skill.name} loading="lazy" />
+                  </div>
+                  <div className="skill-name">{skill.name}</div>
+                  <div className="skill-level">{skill.level}</div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   )

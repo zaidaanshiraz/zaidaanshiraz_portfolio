@@ -1,231 +1,562 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowRight, ExternalLink, Github, Star } from 'lucide-react'
+import { EASE_OUT_EXPO, Reveal, SpotlightCard } from './motion/MotionPrimitives'
 
-const allProjects = [
-    {
-      id: 1,
-      title: "Multi-Class Animal Classification",
-      description: "A deep learning model that classifies 90 different animal species from images using TensorFlow and the MobileNetV2 architecture with transfer learning.",
-      image: "https://miro.medium.com/1*e8ic2cbrn5ZsryAP9BAvGw.jpeg",
-      tags: ["Python", "TensorFlow", "Keras", "Deep Learning"],
-      category: "Deep Learning"
-    },
-    {
-      id: 2,
-      title: "Supermarket Sales EDA",
-      description: "Comprehensive Exploratory Data Analysis (EDA) on a supermarket sales dataset, uncovering insights and trends using Python, Pandas, and Seaborn.",
-      image: "https://img.freepik.com/premium-psd/futuristic-grocery-store-interior_328062-9713.jpg",
-      tags: ["Python", "Pandas", "Seaborn", "Data Analysis"],
-      category: "Data Analysis"
-    },
-    {
-      id: 3,
-      title: "Personal Finance Manager (Moneta)",
-      description: "A full-stack web application designed as a personal finance assistant to help users track income, expenses, and manage budgets effectively.",
-      image: "https://blog.board.com/wp-content/uploads/2024/03/2718x1024_Blog_header_Finance-Predictions-2024-1920x723.jpg",
-      tags: ["React", "Node.js", "MongoDB", "Full Stack"],
-      category: "Full Stack"
-    },
-    {
-      id: 4,
-      title: "MERN Stack Social Media App",
-      description: "A full-stack social media app with features like post creation, friend management, and dark mode. Built with modern React patterns and Node.js backend.",
-      image: "https://bernardmarr.com/wp-content/uploads/2022/02/What-Is-Social-Media-2.0-Simple-Explanation-And-Examples.jpg",
-      tags: ["React", "Node.js", "Express", "MongoDB"],
-      category: "Full Stack"
-    },
-    {
-      id: 5,
-      title: "Stable Diffusion Workflow Optimization",
-      description: "Optimizing AI workflows using ComfyUI and ControlNets for high-quality generative visuals. Advanced prompt engineering and model fine-tuning.",
-      image: "https://image.cdn2.seaart.me/temp-convert-webp/highwebp/2024-08-25/cr5d5k5e878c73fdpg4g/b7d78a933b487a891310a86f6a5bd319_low.webp",
-      tags: ["Stable Diffusion", "ComfyUI", "Python", "AI"],
-      category: "AI & Generative"
-    },
-    {
-      id: 6,
-      title: "Population Analysis & Visualization",
-      description: "Data analysis project exploring population statistics across countries with visualizations including growth trends, distributions, and world population shares.",
-      image: "https://mostly-web-mostly-website-assets.s3.eu-central-1.amazonaws.com/wp-content/uploads/2023/01/synthetic-population-data.png",
-      tags: ["Python", "Pandas", "Matplotlib", "Seaborn"],
-      category: "Data Analysis"
-    },
-    {
-      id: 7,
-      title: "Titanic Dataset EDA",
-      description: "Comprehensive data cleaning and exploratory data analysis on the famous Titanic dataset, revealing survival patterns and passenger demographics.",
-      image: "https://www.googleapis.com/download/storage/v1/b/kaggle-user-content/o/inbox%2F11299784%2F6530245ff6b6d097af8cb56c86b79943%2Fpxfuel.jpg?generation=1682007437079315&alt=media",
-      tags: ["Python", "Pandas", "Matplotlib", "Data Analysis"],
-      category: "Data Analysis"
-    },
-    {
-      id: 8,
-      title: "Iris Species Classifier",
-      description: "Interactive Streamlit web application for classifying Iris flower species using Logistic Regression with real-time predictions and user-friendly interface.",
-      image: "https://www.researchgate.net/publication/367220930/figure/fig1/AS:11431281113694842@1674035105600/Three-species-of-IRIS-flower.jpg",
-      tags: ["Python", "Streamlit", "Scikit-learn", "Machine Learning"],
-      category: "Machine Learning"
-    },
-    {
-      id: 9,
-      title: "US Traffic Accident Analysis",
-      description: "Comprehensive analysis of US traffic accidents identifying patterns related to road conditions, weather, time of day, and geospatial hotspots.",
-      image: "https://w0.peakpx.com/wallpaper/746/889/HD-wallpaper-crash-stunt-race-chasing-action-friction-damage-racing-video-game-adventure-car-crash-n-burn-jump-thumbnail.jpg",
-      tags: ["Python", "Pandas", "Geopandas", "Data Visualization"],
-      category: "Data Analysis"
-    },
-    {
-      id: 10,
-      title: "To-Do Flask App with MongoDB",
-      description: "Developed a comprehensive task management application with full CRUD operations using Flask framework and MongoDB for data persistence.",
-      image: "https://www.lifewire.com/thmb/e0pGqMQcs4fNXW-mq1wbn78U99Q=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/The-10-best-to-do-list-apps-of-2022-01-1b13014990844e9c98669f8c84f297cf.jpg",
-      tags: ["Python", "Flask", "MongoDB", "HTML/CSS"],
-      category: "Full Stack"
-    },
-    {
-      id: 11,
-      title: "Cold Email Generator",
-      description: "Jupyter Notebook project for generating personalized cold email templates using NLP techniques. Analyzes recipient data and creates targeted outreach messages automatically.",
-      image: "/cold-email-generator.png",
-      tags: ["Jupyter Notebook", "NLP", "Python", "Automation"],
-      category: "NLP & Automation"
-    },
-    {
-      id: 12,
-      title: "Fake Job Detection",
-      description: "Machine learning model to detect fraudulent job postings using NLP and classification algorithms. Analyzes job descriptions and metadata to identify suspicious listings.",
-      image: "/Fake_job_Detector.png",
-      tags: ["Python", "Machine Learning", "NLP", "Scikit-learn"],
-      category: "Machine Learning"
-    },
-    {
-      id: 13,
-      title: "Smart IT Help Desk Classifier",
-      description: "Jupyter Notebook-based intelligent system for classifying IT support tickets. Uses machine learning to automatically categorize and route help desk requests to appropriate teams.",
-      image: "/Smart_IT_Help_Desk_Classifier.png",
-      tags: ["Jupyter Notebook", "Machine Learning", "Text Classification", "NLP"],
-      category: "Machine Learning"
-    },
-    {
-      id: 14,
-      title: "Guardian-Mail",
-      description: "TypeScript email security application with advanced threat detection. Provides real-time email validation and security analysis for enterprise use.",
-      image: "/Guardian_mail.png",
-      tags: ["TypeScript", "Email Security", "Cybersecurity", "REST API"],
-      category: "Security"
-    },
-    {
-      id: 15,
-      title: "Fake News Detector",
-      description: "Advanced NLP system for detecting and classifying misinformation in news articles. Uses deep learning and ensemble methods for high accuracy. Built as interactive Jupyter notebook.",
-      image: "/Fake_news_Detector.png",
-      tags: ["Jupyter Notebook", "Deep Learning", "NLP", "TensorFlow"],
-      category: "Deep Learning"
-    },
-    {
-      id: 16,
-      title: "Heart Disease Prediction",
-      description: "Healthcare analytics project predicting cardiovascular disease risk using patient medical data. Implements multiple ML algorithms for classification and risk assessment.",
-      image: "/Heart_disease_detection.png",
-      tags: ["Python", "Pandas", "Scikit-learn", "Healthcare AI"],
-      category: "Machine Learning"
-    },
-    {
-      id: 17,
-      title: "Snap S P A C E - Image Gallery App",
-      description: "Full-stack image gallery web application with secure authentication and cloud storage. Features photo upload, management, and sharing with responsive design built with Flask.",
-      image: "/SnapSpace Image gallery.png",
-      tags: ["Flask", "PostgreSQL", "Python", "Full Stack"],
-      category: "Full Stack"
-    }
-  ];
+/**
+ * Update liveDemo URLs here once your Azure Container Apps / Vercel deployments are live!
+ */
+const PROJECT_LINKS = {
+  retailiq: {
+    github: 'https://github.com/zaidaanshiraz/retailiq-data-warehouse-rag',
+    liveDemo: 'https://github.com/zaidaanshiraz/retailiq-data-warehouse-rag#cloud-deployment-microsoft-azure-container-apps--neon--ghcr',
+  },
+  pulseroute: {
+    github: 'https://github.com/zaidaanshiraz/pulseroute-last-mile-analytics',
+    liveDemo: 'https://github.com/zaidaanshiraz/pulseroute-last-mile-analytics#-enterprise-setup--docker-quickstart',
+  },
+  cartledger: {
+    github: 'https://github.com/zaidaanshiraz/cartledger-ecommerce-sql',
+    liveDemo: 'https://github.com/zaidaanshiraz/cartledger-ecommerce-sql#cloud-deployment-microsoft-azure-container-apps--docker--ghcr',
+  },
+  deallock: {
+    github: 'https://github.com/zaidaanshiraz/deallock',
+    liveDemo: null,
+  },
+}
 
-const categories = ['All Projects', 'Data Analysis', 'Deep Learning', 'Machine Learning', 'Full Stack', 'NLP & Automation', 'AI & Generative', 'Security'];
+const flagshipProjects = [
+  {
+    id: 'retailiq',
+    rank: 'TOP #1 · FLAGSHIP',
+    accent: 'cyan',
+    spotlight: 'rgba(34, 211, 238, 0.16)',
+    filterTags: ['Top 3', 'AI & RAG', 'Data & SQL'],
+    image: '/projects/retailiq.jpg',
+    title: 'RetailIQ — Retail Data Warehouse & Hybrid RAG Platform',
+    datasetBadge: 'Real Public Dataset · 51,290 Orders',
+    pipeline: ['51K CSV', 'Postgres Star Schema', 'pgvector + Read-Only SQL', '4-Tier AI Failover', 'Azure'],
+    description:
+      'Modeled 51,290 Global Superstore order lines ($12.64M revenue, 7 markets) into a 3-layer PostgreSQL 16 star schema with 100% revenue reconciliation. Built a read-only Hybrid RAG Copilot combining guardrailed Text-to-SQL with pgvector HNSW + Full-Text RRF search and automatic failover across Gemini, Groq, OpenRouter, and Ollama.',
+    metrics: [
+      { value: '51,290', label: 'Reconciled Rows' },
+      { value: '$12.64M', label: 'Verified Revenue' },
+      { value: '4-Tier', label: 'AI Failover' },
+      { value: '0', label: 'Orphan Keys' },
+    ],
+    tags: ['PostgreSQL 16', 'pgvector', 'Hybrid RAG', 'Next.js 16', 'TypeScript', 'Python ETL', 'Docker', 'Azure'],
+    githubUrl: PROJECT_LINKS.retailiq.github,
+    liveUrl: PROJECT_LINKS.retailiq.liveDemo,
+    liveLabel: 'Architecture & Deploy',
+    featuredTopThree: true,
+  },
+  {
+    id: 'pulseroute',
+    rank: 'TOP #2 · SUPPLY CHAIN',
+    accent: 'emerald',
+    spotlight: 'rgba(16, 185, 129, 0.16)',
+    filterTags: ['Top 3', 'Data & SQL', 'AI & RAG'],
+    image: '/projects/pulseroute.jpg',
+    title: 'PulseRoute — Last-Mile Delivery & SLA Forensics Platform',
+    datasetBadge: 'Synthetic Logistics · 5,200 Dispatches',
+    pipeline: ['DQ Audit (1,723 Fixes)', '4-Table SQL Star', 'FastAPI + SQL Copilot', '3PL Simulator', '71/71 CI'],
+    description:
+      'Audited 5,200 Indian last-mile dispatches (₹38.85M GMV) across 15 cities and 8 couriers, programmatically fixing 1,723 broken tracking anomalies (252 date-math errors, 99 SLA contradictions, 233 mislabeled reasons). Built a 4-table SQL star schema, read-only SQL Copilot, Power BI DAX suite, and 3PL carrier rebalancing simulator.',
+    metrics: [
+      { value: '1,723', label: 'DQ Bugs Fixed' },
+      { value: '28.06%', label: 'SLA Breach Found' },
+      { value: '~180 bps', label: 'Simulated Lift' },
+      { value: '71/71', label: 'CI Tests Pass' },
+    ],
+    tags: ['Python', 'FastAPI', 'SQL Star Schema', 'Pandas', 'Scikit-Learn', 'Power BI DAX', 'Docker', 'GitHub Actions'],
+    githubUrl: PROJECT_LINKS.pulseroute.github,
+    liveUrl: PROJECT_LINKS.pulseroute.liveDemo,
+    liveLabel: 'Docker & CI Guide',
+    featuredTopThree: true,
+  },
+  {
+    id: 'cartledger',
+    rank: 'TOP #3 · RETAIL FINANCE',
+    accent: 'amber',
+    spotlight: 'rgba(245, 158, 11, 0.15)',
+    filterTags: ['Top 3', 'Data & SQL'],
+    image: '/projects/cartledger.svg',
+    title: 'CartLedger — E-Commerce Revenue Leakage & Pricing Simulator',
+    datasetBadge: 'Synthetic Ledger · 3,000 Orders',
+    pipeline: ['8-Table Schema', '16 SQL Case Files', 'EXPLAIN Plan Profiler', '8% Cap Simulator', '23/23 Tests'],
+    description:
+      'Engineered an 8-table e-commerce SQL database (₹17.15M gross sales) with 16 executable SQL Case Files and live EXPLAIN QUERY PLAN profiling. Uncovered ₹1.37M in unpaid shipped orders, 5 loss-making SKUs, and 79.36% order-grain overcounting — plus an interactive discount-cap & payment recovery simulator.',
+    metrics: [
+      { value: '16', label: 'SQL Case Files' },
+      { value: '₹1.37M', label: 'Leakage Found' },
+      { value: '+₹848.5K', label: 'Profit Lift' },
+      { value: '23/23', label: 'Tests Pass' },
+    ],
+    tags: ['SQL (SQLite)', 'CTEs & Windows', 'FastAPI', 'Plotly.js', 'Power BI', 'Pytest', 'Docker'],
+    githubUrl: PROJECT_LINKS.cartledger.github,
+    liveUrl: PROJECT_LINKS.cartledger.liveDemo,
+    liveLabel: 'Case Files & Deploy',
+    featuredTopThree: true,
+  },
+  {
+    id: 'deallock',
+    rank: 'PROJECT #4 · BACKEND SYSTEMS',
+    accent: 'violet',
+    spotlight: 'rgba(139, 92, 246, 0.16)',
+    filterTags: ['Backend Systems', 'AI & RAG'],
+    image: '/projects/deallock.svg',
+    title: 'DealLock — Concurrency-Safe Retail Promo & Checkout Engine',
+    datasetBadge: 'Demo Catalog · 10-Worker Race Simulator',
+    pipeline: ['Idempotency Gate', 'SELECT FOR UPDATE', 'Margin Floor Engine', 'Gemini Guardrails', '8/8 Tests'],
+    description:
+      'Built an async FastAPI + PostgreSQL checkout engine preventing flash-sale double-charges and coupon over-redemption via Idempotency Keys (INSERT ON CONFLICT RETURNING) and deadlock-safe SELECT FOR UPDATE row locking. Includes deterministic Decimal promo stacking, hard minimum margin floors, and guardrailed Gemini NL promo drafting.',
+    metrics: [
+      { value: 'FOR UPDATE', label: 'Row Locking' },
+      { value: 'SHA-256', label: 'Idempotency' },
+      { value: 'Margin Floor', label: 'Cost Guard' },
+      { value: '8/8', label: 'Unit Tests' },
+    ],
+    tags: ['Python', 'FastAPI (Async)', 'PostgreSQL', 'SQLAlchemy 2.0', 'Gemini AI', 'Pytest', 'Docker'],
+    githubUrl: PROJECT_LINKS.deallock.github,
+    liveUrl: PROJECT_LINKS.deallock.liveDemo,
+    featuredTopThree: false,
+  },
+]
+
+const catalogProjects = [
+  {
+    id: 'animal-classification',
+    title: 'Multi-Class Animal Classification',
+    category: 'Deep Learning',
+    categories: ['Deep Learning'],
+    image: '/projects/animal-classification.jpg',
+    description:
+      'A deep learning model that classifies 90 different animal species from images using TensorFlow and the MobileNetV2 architecture with transfer learning.',
+    tags: ['Python', 'TensorFlow', 'Keras', 'Deep Learning'],
+  },
+  {
+    id: 'supermarket-sales-eda',
+    title: 'Supermarket Sales EDA',
+    category: 'Data Analysis',
+    categories: ['Data Analysis'],
+    image: '/projects/supermarket-sales-eda.jpg',
+    description:
+      'Comprehensive Exploratory Data Analysis (EDA) on a supermarket sales dataset, uncovering insights and trends using Python, Pandas, and Seaborn.',
+    tags: ['Python', 'Pandas', 'Seaborn', 'Data Analysis'],
+  },
+  {
+    id: 'moneta-finance',
+    title: 'Personal Finance Manager (Moneta)',
+    category: 'Full Stack',
+    categories: ['Full Stack'],
+    image: '/projects/moneta-finance.jpg',
+    description:
+      'A full-stack web application designed as a personal finance assistant to help users track income, expenses, and manage budgets effectively.',
+    tags: ['React', 'Node.js', 'MongoDB', 'Full Stack'],
+  },
+  {
+    id: 'mern-social-media',
+    title: 'MERN Stack Social Media App',
+    category: 'Full Stack',
+    categories: ['Full Stack'],
+    image: '/projects/mern-social-media.jpg',
+    description:
+      'A full-stack social media app with features like post creation, friend management, and dark mode. Built with modern React patterns and Node.js backend.',
+    tags: ['React', 'Node.js', 'Express', 'MongoDB'],
+  },
+  {
+    id: 'stable-diffusion-comfyui',
+    title: 'Stable Diffusion Workflow Optimization',
+    category: 'AI & Generative',
+    categories: ['AI & Generative'],
+    image: '/projects/stable-diffusion-comfyui.jpg',
+    description:
+      'Optimizing AI workflows using ComfyUI and ControlNets for high-quality generative visuals. Advanced prompt engineering and model fine-tuning.',
+    tags: ['Stable Diffusion', 'ComfyUI', 'Python', 'AI'],
+  },
+  {
+    id: 'population-analysis',
+    title: 'Population Analysis & Visualization',
+    category: 'Data Analysis',
+    categories: ['Data Analysis'],
+    image: '/projects/population-analysis.jpg',
+    description:
+      'Data analysis project exploring population statistics across countries with visualizations including growth trends, distributions, and world population shares.',
+    tags: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
+  },
+  {
+    id: 'titanic-eda',
+    title: 'Titanic Dataset EDA',
+    category: 'Data Analysis',
+    categories: ['Data Analysis'],
+    image: '/projects/titanic-eda.jpg',
+    description:
+      'Comprehensive data cleaning and exploratory data analysis on the famous Titanic dataset, revealing survival patterns and passenger demographics.',
+    tags: ['Python', 'Pandas', 'Matplotlib', 'Data Analysis'],
+  },
+  {
+    id: 'iris-classifier',
+    title: 'Iris Species Classifier',
+    category: 'Machine Learning',
+    categories: ['Machine Learning'],
+    image: '/projects/iris-classifier.jpg',
+    description:
+      'Interactive Streamlit web application for classifying Iris flower species using Logistic Regression with real-time predictions and user-friendly interface.',
+    tags: ['Python', 'Streamlit', 'Scikit-learn', 'Machine Learning'],
+  },
+  {
+    id: 'us-traffic-accidents',
+    title: 'US Traffic Accident Analysis',
+    category: 'Data Analysis',
+    categories: ['Data Analysis'],
+    image: '/projects/us-traffic-accidents.jpg',
+    description:
+      'Comprehensive analysis of US traffic accidents identifying patterns related to road conditions, weather, time of day, and geospatial hotspots.',
+    tags: ['Python', 'Pandas', 'Geopandas', 'Data Visualization'],
+  },
+  {
+    id: 'todo-flask-mongodb',
+    title: 'To-Do Flask App with MongoDB',
+    category: 'Full Stack',
+    categories: ['Full Stack'],
+    image: '/projects/todo-flask-mongodb.jpg',
+    description:
+      'Developed a comprehensive task management application with full CRUD operations using Flask framework and MongoDB for data persistence.',
+    tags: ['Python', 'Flask', 'MongoDB', 'HTML/CSS'],
+  },
+  {
+    id: 'cold-email-generator',
+    title: 'Cold Email Generator',
+    category: 'NLP & Automation',
+    categories: ['NLP & Automation'],
+    image: '/cold-email-generator.png',
+    description:
+      'Jupyter Notebook project for generating personalized cold email templates using NLP techniques. Analyzes recipient data and creates targeted outreach messages automatically.',
+    tags: ['Jupyter Notebook', 'NLP', 'Python', 'Automation'],
+  },
+  {
+    id: 'fake-job-detection',
+    title: 'Fake Job Detection',
+    category: 'NLP & Automation',
+    categories: ['NLP & Automation', 'Machine Learning'],
+    image: '/Fake_job_Detector.png',
+    description:
+      'Machine learning model to detect fraudulent job postings using NLP and classification algorithms. Analyzes job descriptions and metadata to identify suspicious listings.',
+    tags: ['Python', 'Machine Learning', 'NLP', 'Scikit-learn'],
+  },
+  {
+    id: 'smart-it-help-desk',
+    title: 'Smart IT Help Desk Classifier',
+    category: 'NLP & Automation',
+    categories: ['NLP & Automation', 'Machine Learning'],
+    image: '/Smart_IT_Help_Desk_Classifier.png',
+    description:
+      'Jupyter Notebook-based intelligent system for classifying IT support tickets. Uses machine learning to automatically categorize and route help desk requests to appropriate teams.',
+    tags: ['Jupyter Notebook', 'Machine Learning', 'Text Classification', 'NLP'],
+  },
+  {
+    id: 'guardian-mail',
+    title: 'Guardian-Mail',
+    category: 'Security',
+    categories: ['Security'],
+    image: '/Guardian_mail.png',
+    description:
+      'TypeScript email security application with advanced threat detection. Provides real-time email validation and security analysis for enterprise use.',
+    tags: ['TypeScript', 'Email Security', 'Cybersecurity', 'REST API'],
+  },
+  {
+    id: 'fake-news-detector',
+    title: 'Fake News Detector',
+    category: 'Deep Learning',
+    categories: ['Deep Learning', 'NLP & Automation'],
+    image: '/Fake_news_Detector.png',
+    description:
+      'Advanced NLP system for detecting and classifying misinformation in news articles. Uses deep learning and ensemble methods for high accuracy. Built as interactive Jupyter notebook.',
+    tags: ['Jupyter Notebook', 'Deep Learning', 'NLP', 'TensorFlow'],
+  },
+  {
+    id: 'heart-disease-prediction',
+    title: 'Heart Disease Prediction',
+    category: 'Machine Learning',
+    categories: ['Machine Learning'],
+    image: '/Heart_disease_detection.png',
+    description:
+      'Healthcare analytics project predicting cardiovascular disease risk using patient medical data. Implements multiple ML algorithms for classification and risk assessment.',
+    tags: ['Python', 'Pandas', 'Scikit-learn', 'Healthcare AI'],
+  },
+  {
+    id: 'snapspace-gallery',
+    title: 'Snap S P A C E - Image Gallery App',
+    category: 'Full Stack',
+    categories: ['Full Stack'],
+    image: '/SnapSpace Image gallery.png',
+    description:
+      'Full-stack image gallery web application with secure authentication and cloud storage. Features photo upload, management, and sharing with responsive design built with Flask.',
+    tags: ['Flask', 'PostgreSQL', 'Python', 'Full Stack'],
+  },
+]
+
+const FLAGSHIP_FILTERS = ['All 4 Systems', 'Top 3', 'AI & RAG', 'Data & SQL', 'Backend Systems']
+
+const CATALOG_CATEGORIES = [
+  'All Projects',
+  'Data Analysis',
+  'Deep Learning',
+  'Machine Learning',
+  'Full Stack',
+  'NLP & Automation',
+  'AI & Generative',
+  'Security',
+]
 
 export default function Projects() {
-  const [selectedCategory, setSelectedCategory] = useState('All Projects');
-  const [filteredProjects, setFilteredProjects] = useState(allProjects);
+  const [flagshipFilter, setFlagshipFilter] = useState('All 4 Systems')
+  const [catalogCategory, setCatalogCategory] = useState('All Projects')
 
-  useEffect(() => {
-    console.log('Category changed to:', selectedCategory);
-    if (selectedCategory === 'All Projects') {
-      setFilteredProjects([...allProjects]);
-    } else {
-      const updated = allProjects.filter(project => project.category === selectedCategory);
-      console.log('Filtered projects:', updated.length);
-      setFilteredProjects([...updated]);
-    }
-  }, [selectedCategory]);
+  const visibleFlagship =
+    flagshipFilter === 'All 4 Systems'
+      ? flagshipProjects
+      : flagshipProjects.filter((p) => p.filterTags.includes(flagshipFilter))
 
-  const handleCategoryClick = (category) => {
-    console.log('Button clicked:', category);
-    setSelectedCategory(category);
-  };
+  const visibleCatalog =
+    catalogCategory === 'All Projects'
+      ? catalogProjects
+      : catalogProjects.filter((p) => p.categories.includes(catalogCategory))
+
+  const getCategoryCount = (category) => {
+    if (category === 'All Projects') return catalogProjects.length
+    return catalogProjects.filter((p) => p.categories.includes(category)).length
+  }
 
   return (
     <section id="projects" className="projects-section">
-      <div className="projects-container">
-        <div className="projects-wrapper">
-          <div className="section-header fade-in">
-            <h2 className="section-title">Featured Projects</h2>
-            <p className="section-subtitle">Some of my recent work that showcases my skills and creativity</p>
-          </div>
+      <div className="projects-wrapper">
+        {/* ==================== 4 FLAGSHIP SYSTEMS ==================== */}
+        <Reveal className="section-header">
+          <span className="section-eyebrow">End-to-End Retail &amp; AI Portfolio</span>
+          <h2 className="section-title">Flagship Engineering Projects</h2>
+          <p className="section-subtitle">
+            Four interconnected retail systems covering enterprise data warehousing, Hybrid RAG, supply-chain SLA forensics, SQL finance, and concurrency-safe checkout engineering
+          </p>
+        </Reveal>
 
-          {/* Category Filter Buttons */}
-          <div className="fade-in" style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: '0.75rem',
-            marginBottom: '2rem',
-            justifyContent: 'center'
-          }}>
-            {categories.map(category => (
+        {/* Animated Flagship Filter Rail */}
+        <div className="tab-rail" role="tablist" aria-label="Filter flagship projects">
+          {FLAGSHIP_FILTERS.map((tab) => {
+            const active = flagshipFilter === tab
+            return (
+              <button
+                key={tab}
+                role="tab"
+                aria-selected={active}
+                type="button"
+                onClick={() => setFlagshipFilter(tab)}
+                className={`tab-pill ${active ? 'is-active' : ''}`}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="projectFilterIndicator"
+                    className="tab-pill-bg"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                ) : null}
+                <span className="tab-pill-label">{tab}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Flagship Projects Grid */}
+        <motion.div layout className="flagship-grid">
+          <AnimatePresence mode="popLayout">
+            {visibleFlagship.map((project, idx) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: idx * 0.05, ease: EASE_OUT_EXPO }}
+              >
+                <SpotlightCard
+                  className={`flagship-card accent-${project.accent}`}
+                  spotlightColor={project.spotlight}
+                >
+                  {/* Flagship Cover Visual */}
+                  <div className="flagship-cover-wrap">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="flagship-cover-img"
+                      loading="lazy"
+                    />
+                    <div className="flagship-cover-scrim" aria-hidden="true" />
+                    <div className="flagship-cover-badges">
+                      <span className="flagship-rank">
+                        {project.featuredTopThree ? <Star size={11} /> : null}
+                        {project.rank}
+                      </span>
+                      <span className="flagship-dataset">{project.datasetBadge}</span>
+                    </div>
+                  </div>
+
+                  <div className="flagship-body">
+                    <h3 className="flagship-title">{project.title}</h3>
+
+                    {/* Visual Architecture Flow Strip */}
+                    <div className="arch-flow" aria-label="System pipeline">
+                      {project.pipeline.map((node, i) => (
+                        <div key={node} className="arch-step">
+                          <span className="arch-node">{node}</span>
+                          {i < project.pipeline.length - 1 ? (
+                            <ArrowRight size={11} className="arch-arrow" />
+                          ) : null}
+                        </div>
+                      ))}
+                    </div>
+
+                    <p className="flagship-desc">{project.description}</p>
+
+                    <div className="flagship-metrics">
+                      {project.metrics.map((m) => (
+                        <div key={m.label} className="metric-box">
+                          <span className="metric-val">{m.value}</span>
+                          <span className="metric-lbl">{m.label}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="project-tags" style={{ marginTop: '1rem' }}>
+                      {project.tags.map((tag) => (
+                        <span key={`${project.id}-${tag}`} className="project-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flagship-actions">
+                      <motion.a
+                        whileHover={{ y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="proj-btn proj-btn-primary"
+                      >
+                        <Github size={15} />
+                        <span>View on GitHub</span>
+                      </motion.a>
+                      {project.liveUrl ? (
+                        <motion.a
+                          whileHover={{ y: -2 }}
+                          whileTap={{ scale: 0.98 }}
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="proj-btn proj-btn-secondary"
+                        >
+                          <ExternalLink size={13} />
+                          <span>{project.liveLabel || 'Live Demo'}</span>
+                        </motion.a>
+                      ) : null}
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {/* ==================== CATEGORIZED PROJECT CATALOG (17 PROJECTS) ==================== */}
+        <div className="catalog-divider" aria-hidden="true" />
+
+        <Reveal className="section-header" style={{ marginBottom: '2.2rem' }}>
+          <span className="section-eyebrow">Project Archive · {catalogProjects.length} Builds</span>
+          <h3 className="catalog-heading">More Featured Projects</h3>
+          <p className="section-subtitle">
+            Explore additional work across data analysis, deep learning, machine learning, NLP &amp; automation, generative AI, security, and full-stack web apps
+          </p>
+        </Reveal>
+
+        {/* 8-Category Interactive Filter Rail */}
+        <div
+          className="tab-rail catalog-filter-rail"
+          role="tablist"
+          aria-label="Filter projects by category"
+        >
+          {CATALOG_CATEGORIES.map((category) => {
+            const active = catalogCategory === category
+            const count = getCategoryCount(category)
+            return (
               <button
                 key={category}
-                onClick={() => handleCategoryClick(category)}
-                className={selectedCategory === category ? 'category-btn-active' : 'category-btn'}
-                style={{
-                  padding: '0.6rem 1.2rem',
-                  borderRadius: '8px',
-                  border: selectedCategory === category ? '1px solid var(--accent-primary)' : '1px solid var(--border-color)',
-                  background: selectedCategory === category ? 'linear-gradient(to right, rgba(0, 212, 255, 0.3), rgba(168, 85, 247, 0.3))' : 'rgba(255, 255, 255, 0.05)',
-                  color: selectedCategory === category ? 'var(--text-primary)' : 'var(--text-secondary)',
-                  cursor: 'pointer',
-                  fontSize: '0.9rem',
-                  fontWeight: '500',
-                  transition: 'all 0.3s ease',
-                  textTransform: 'capitalize',
-                  boxShadow: selectedCategory === category ? '0 0 20px -5px rgba(0, 212, 255, 0.3)' : 'none'
+                role="tab"
+                aria-selected={active}
+                type="button"
+                onClick={() => setCatalogCategory(category)}
+                className={`tab-pill catalog-pill ${active ? 'is-active' : ''}`}
+              >
+                {active ? (
+                  <motion.span
+                    layoutId="catalogCategoryIndicator"
+                    className="tab-pill-bg"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                ) : null}
+                <span className="tab-pill-label">
+                  {category}
+                  <span className="tab-pill-count">{count}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Categorized Projects Grid */}
+        <motion.div layout className="projects-grid">
+          <AnimatePresence mode="popLayout">
+            {visibleCatalog.map((project, idx) => (
+              <motion.div
+                key={project.id}
+                layout
+                initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{
+                  duration: 0.32,
+                  delay: Math.min(idx * 0.03, 0.24),
+                  ease: EASE_OUT_EXPO,
                 }}
               >
-                {category}
-              </button>
-            ))}
-          </div>
+                <SpotlightCard className="project-card">
+                  <div className="project-media-wrap">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="project-image"
+                      loading="lazy"
+                    />
+                    <span className="project-category-badge">{project.category}</span>
+                  </div>
 
-          <div className="projects-grid">
-            {filteredProjects && filteredProjects.length > 0 ? (
-              filteredProjects.map(project => (
-                <div key={`${selectedCategory}-${project.id}`} className="project-card">
-                  <img src={project.image} alt={project.title} className="project-image" loading="lazy" />
                   <div className="project-content">
-                    <h3 className="project-title">{project.title}</h3>
-                    <p className="project-description">{project.description}</p>
+                    <div>
+                      <h4 className="project-title">{project.title}</h4>
+                      <p className="project-description">{project.description}</p>
+                    </div>
                     <div className="project-tags">
                       {project.tags.map((tag) => (
-                        <span key={`${project.id}-${tag}`} className="project-tag">{tag}</span>
+                        <span key={`${project.id}-${tag}`} className="project-tag">
+                          {tag}
+                        </span>
                       ))}
                     </div>
                   </div>
-                </div>
-              ))
-            ) : (
-              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '3rem', color: 'var(--text-secondary)' }}>
-                <p>No projects found in this category ({selectedCategory})</p>
-                <p style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>Available: {filteredProjects.length} projects</p>
-              </div>
-            )}
-          </div>
-        </div>
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   )

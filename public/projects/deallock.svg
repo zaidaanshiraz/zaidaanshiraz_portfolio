@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <radialGradient id="dlBg" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#EC4899" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C084FC"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="vaultGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E1B4B" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#090D1F" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="laneCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.05"/>
+      <stop offset="50%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="lanePink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EC4899" stop-opacity="0.05"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <pattern id="dlGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <filter id="dlGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="#050814"/>
+  <rect width="1280" height="720" fill="url(#dlGrid)"/>
+  <rect width="1280" height="720" fill="url(#dlBg)"/>
+
+  <!-- Parallel Concurrent Worker Streams (Left -> Center Lock Gate) -->
+  <path d="M 70 200 C 220 200, 310 275, 480 325" stroke="url(#laneCyan)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 70 280 C 230 280, 320 320, 480 345" stroke="url(#lanePink)" stroke-width="4.5" stroke-linecap="round" filter="url(#dlGlow)"/>
+  <path d="M 70 360 C 240 360, 330 360, 480 360" stroke="url(#laneCyan)" stroke-width="5" stroke-linecap="round" filter="url(#dlGlow)"/>
+  <path d="M 70 440 C 230 440, 320 400, 480 375" stroke="url(#lanePink)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M 70 520 C 220 520, 310 445, 480 395" stroke="url(#laneCyan)" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Worker Request Pills -->
+  <rect x="95" y="182" width="118" height="36" rx="18" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="118" cy="200" r="6" fill="#22D3EE"/>
+  <rect x="134" y="195" width="58" height="10" rx="5" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <rect x="130" y="262" width="118" height="36" rx="18" fill="#0F172A" stroke="#EC4899" stroke-opacity="0.65" stroke-width="1.5"/>
+  <circle cx="153" cy="280" r="6" fill="#EC4899"/>
+  <rect x="169" y="275" width="58" height="10" rx="5" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <rect x="85" y="342" width="128" height="36" rx="18" fill="#0F172A" stroke="#34D399" stroke-opacity="0.75" stroke-width="1.6"/>
+  <circle cx="108" cy="360" r="6" fill="#34D399"/>
+  <rect x="124" y="355" width="68" height="10" rx="5" fill="#6EE7B7" fill-opacity="0.65"/>
+
+  <rect x="130" y="422" width="118" height="36" rx="18" fill="#0F172A" stroke="#EC4899" stroke-opacity="0.65" stroke-width="1.5"/>
+  <circle cx="153" cy="440" r="6" fill="#EC4899"/>
+  <rect x="169" y="435" width="58" height="10" rx="5" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <rect x="95" y="502" width="118" height="36" rx="18" fill="#0F172A" stroke="#22D3EE" stroke-opacity="0.6" stroke-width="1.5"/>
+  <circle cx="118" cy="520" r="6" fill="#22D3EE"/>
+  <rect x="134" y="515" width="58" height="10" rx="5" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <!-- Serialized Verified Output Stream (Center -> Right Vault) -->
+  <line x1="745" y1="360" x2="885" y2="360" stroke="#34D399" stroke-width="6" stroke-linecap="round" filter="url(#dlGlow)"/>
+  <circle cx="815" cy="360" r="9" fill="#6EE7B7"/>
+
+  <!-- Center Shield & Cryptographic Padlock -->
+  <circle cx="615" cy="360" r="195" stroke="#8B5CF6" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 10"/>
+  <circle cx="615" cy="360" r="150" stroke="#EC4899" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <g transform="translate(615, 360)" filter="url(#dlGlow)">
+    <path d="M 0 -130 L 108 -86 V 10 C 108 82 54 128 0 148 C -54 128 -108 82 -108 10 V -86 Z" fill="url(#vaultGlass)" stroke="url(#shieldGrad)" stroke-width="4.5"/>
+    <!-- Padlock shackle -->
+    <path d="M -32 -12 V -42 C -32 -60 -18 -74 0 -74 C 18 -74 32 -60 32 -42 V -12" stroke="#E9D5FF" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <!-- Padlock body -->
+    <rect x="-48" y="-14" width="96" height="78" rx="16" fill="url(#shieldGrad)"/>
+    <circle cx="0" cy="20" r="11" fill="#050814"/>
+    <rect x="-4" y="24" width="8" height="22" rx="4" fill="#050814"/>
+  </g>
+
+  <!-- Right Frosted Glass Database Vault Cylinder -->
+  <g transform="translate(895, 195)">
+    <rect x="0" y="0" width="295" height="330" rx="28" fill="url(#vaultGlass)" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1.6"/>
+    <!-- 3D DB Cylinders -->
+    <ellipse cx="148" cy="86" rx="84" ry="24" fill="#8B5CF6" fill-opacity="0.26" stroke="#C084FC" stroke-width="2.2"/>
+    <path d="M 64 86 V 154 C 64 167 101 178 148 178 C 195 178 232 167 232 154 V 86" fill="#6D28D9" fill-opacity="0.16" stroke="#A78BFA" stroke-width="2"/>
+    <path d="M 64 154 V 224 C 64 237 101 248 148 248 C 195 248 232 237 232 224 V 154" fill="#4C1D95" fill-opacity="0.18" stroke="#8B5CF6" stroke-width="2"/>
+    <ellipse cx="148" cy="154" rx="84" ry="22" fill="none" stroke="#C084FC" stroke-opacity="0.55" stroke-width="1.6"/>
+    <!-- Verified Margin Floor Pill -->
+    <rect x="52" y="274" width="192" height="26" rx="13" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.4"/>
+    <circle cx="74" cy="287" r="5" fill="#34D399"/>
+    <rect x="90" y="282" width="128" height="10" rx="5" fill="#6EE7B7" fill-opacity="0.7"/>
+  </g>
+</svg>
